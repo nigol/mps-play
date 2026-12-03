@@ -1,0 +1,2958 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>mps play</title>
+	<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+	<style>
+		/* Web437 IBM VGA 9x16 by VileR, CC BY-SA 4.0. Original WOFF embedded as base64. */
+		@font-face {
+			font-family: "IBM VGA";
+			src: url("data:font/woff;base64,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") format("woff");
+			font-weight: 400;
+			font-style: normal;
+			font-display: swap;
+		}
+
+		:root {
+			--bg: #000000;
+			--bg-soft: #05070f;
+			--panel: #000000;
+			--panel-strong: #000000;
+			--text: #cfcfcf;
+			--muted: #7f89af;
+			--line: #1a36ff;
+			--line-soft: #0c1a7d;
+			--accent: #00ff62;
+			--accent-soft: #003f19;
+			--cyan: #00e5ff;
+			--amber: #ffcf32;
+			--red: #ff3d39;
+			--good: #00ff62;
+			--warn: #ffcf32;
+			--bad: #ff3d39;
+			--shadow: none;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: "IBM VGA", monospace;
+			font-synthesis: none;
+			color: var(--text);
+			background: #000;
+			min-height: 100vh;
+			font-size: 16px;
+			line-height: 1.25;
+		}
+
+		button,
+		select,
+		input,
+		input::file-selector-button {
+			font: inherit;
+		}
+
+		main {
+			max-width: 1320px;
+			margin: 0 auto;
+			padding: 10px;
+		}
+
+		.shell {
+			border: 2px solid var(--line);
+			background: var(--panel);
+			min-height: calc(100vh - 20px);
+			display: grid;
+			grid-template-rows: auto 1fr auto auto;
+		}
+
+		.topbar,
+		.statusbar,
+		.screen-tabs {
+			border-bottom: 2px solid var(--line);
+			background: #0a1682;
+			color: #ffffff;
+		}
+
+		.topbar {
+			display: grid;
+			grid-template-columns: 220px 1fr 260px;
+			gap: 8px;
+			align-items: center;
+			padding: 6px 10px;
+			text-transform: uppercase;
+		}
+
+		.brand {
+			color: var(--amber);
+			font-weight: bold;
+			letter-spacing: 1px;
+		}
+
+		.topbar-center {
+			text-align: center;
+			color: var(--cyan);
+		}
+
+		.topbar-right {
+			text-align: right;
+			color: var(--accent);
+		}
+
+		.screen-tabs {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 2px;
+			padding: 3px;
+			background: #000080;
+			border-top: 2px solid var(--line);
+		}
+
+		.screen-tab {
+			border: 1px solid transparent;
+			padding: 3px 6px;
+			color: #c8d5ff;
+			background: transparent;
+			box-shadow: none;
+			text-transform: none;
+		}
+
+		.screen-tab kbd {
+			font: inherit;
+			background: #c0c0c0;
+			color: #000080;
+			padding: 0 3px;
+		}
+
+		.screen-tab:hover,
+		.screen-tab:focus-visible,
+		.screen-tab.active {
+			background: #00aaaa;
+			color: #000;
+		}
+
+		.screen-tab.active kbd {
+			background: #000080;
+			color: #fff;
+		}
+
+		.content-grid {
+			display: grid;
+			grid-template-columns: 340px minmax(0, 1fr);
+			gap: 8px;
+			align-items: start;
+			padding: 8px;
+		}
+
+		.content-grid > * {
+			min-width: 0;
+		}
+
+		.panel {
+			background: var(--panel);
+			border: 2px solid var(--line);
+			overflow: hidden;
+			box-shadow: inset 1px 1px 0 #6a84ff, inset -1px -1px 0 #00003c;
+		}
+
+		.panel-inner {
+			padding: 8px;
+		}
+
+		.panel-title {
+			margin: 0;
+			padding: 4px 8px;
+			background: #0000aa;
+			color: #fff;
+			border-bottom: 2px solid var(--line);
+			text-transform: uppercase;
+			font-size: inherit;
+		}
+
+		.sidebar,
+		.main-stack {
+			display: grid;
+			gap: 10px;
+		}
+
+		.input-wrap {
+			display: grid;
+			gap: 8px;
+		}
+
+		input[type="file"] {
+			width: 100%;
+			padding: 6px;
+			border: 1px solid var(--line);
+			border-radius: 0;
+			background: #010101;
+			color: var(--text);
+		}
+
+		.status {
+			padding: 8px;
+			background: #010101;
+			color: var(--accent);
+			line-height: 1.3;
+			min-height: 48px;
+			border: 1px solid var(--line-soft);
+		}
+
+		.status[data-tone="error"] {
+			color: var(--bad);
+		}
+
+		.status[data-tone="ok"] {
+			color: var(--good);
+		}
+
+		.kv,
+		.table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		.kv td,
+		.table th,
+		.table td {
+			padding: 4px 6px;
+			border-bottom: 1px solid var(--line-soft);
+			vertical-align: top;
+		}
+
+		.kv td:first-child {
+			width: 44%;
+			color: var(--muted);
+		}
+
+		.table-wrap {
+			overflow: auto;
+			max-height: 56vh;
+			background: #000;
+		}
+
+		.table th {
+			position: sticky;
+			top: 0;
+			background: #08124a;
+			text-align: left;
+			z-index: 1;
+			color: #fff;
+		}
+
+		.section-title {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			margin-bottom: 6px;
+		}
+
+		.badge {
+			display: inline-flex;
+			align-items: center;
+			padding: 1px 6px;
+			border-radius: 0;
+			background: #08124a;
+			color: var(--amber);
+			border: 1px solid var(--line-soft);
+		}
+
+		.hero-logo {
+			min-height: 152px;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) clamp(62px, 15vw, 140px);
+			border: 2px solid var(--line);
+			background: #030315;
+		}
+
+		.hero-scene {
+			position: relative;
+			overflow: hidden;
+			display: grid;
+			place-items: center;
+			border-left: 1px solid var(--line);
+			background: #080844;
+		}
+
+		.hero-grid {
+			position: absolute;
+			inset: 52% -40% -18%;
+			background:
+				conic-gradient(#113198 25%, #080844 0 50%, #113198 0 75%, #080844 0) 0 0 / 24px 24px;
+			transform: perspective(110px) rotateX(58deg);
+			transform-origin: bottom center;
+		}
+
+		.hero-wordmark {
+			display: grid;
+			align-content: center;
+			gap: 10px;
+			min-width: 0;
+			padding: clamp(10px, 2vw, 22px);
+			background: repeating-linear-gradient(#101033 0 1px, transparent 1px 5px);
+		}
+
+		.hero-cube {
+			position: relative;
+			justify-self: center;
+			width: 68%;
+			max-width: 76px;
+			aspect-ratio: 1;
+			background: #55ffff;
+			clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+		}
+
+		.hero-cube::before,
+		.hero-cube::after,
+		.hero-cube-face {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+
+		.hero-cube-face {
+			background: #0000aa;
+			clip-path: polygon(52% 51%, 98% 27%, 98% 74%, 52% 97%);
+		}
+
+		.hero-cube::before {
+			background: #55aaff;
+			clip-path: polygon(50% 2%, 97% 25%, 50% 49%, 3% 25%);
+		}
+
+		.hero-cube::after {
+			background: repeating-linear-gradient(0deg, #2235b0 0 4px, #4455dd 4px 6px);
+			clip-path: polygon(2% 27%, 48% 51%, 48% 97%, 2% 74%);
+		}
+
+		.hero-logo-title {
+			margin: 0;
+			line-height: 0;
+		}
+
+		.hero-logo-title canvas {
+			width: min(100%, 400px);
+			height: auto;
+			image-rendering: pixelated;
+		}
+
+		.hero-logo-sub {
+			color: var(--cyan);
+			text-transform: uppercase;
+		}
+
+		.main-track {
+			display: flex;
+			align-items: baseline;
+			gap: 12px;
+			margin: 8px 0;
+			padding: 6px 9px;
+			border: 1px solid var(--line);
+			background: #080830;
+			color: #fff;
+		}
+
+		.main-track strong {
+			overflow-wrap: anywhere;
+		}
+
+		.pattern-picker {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-bottom: 8px;
+		}
+
+		select {
+			padding: 6px 8px;
+			border-radius: 0;
+			border: 1px solid var(--line);
+			background: #010101;
+			color: var(--text);
+		}
+
+		button {
+			padding: 5px 8px;
+			border-radius: 0;
+			border: 1px solid var(--line);
+			background: #1a36ff;
+			color: #fff;
+			cursor: pointer;
+			text-transform: uppercase;
+			box-shadow: inset 1px 1px 0 #8ea0ff, inset -1px -1px 0 #00005c;
+		}
+
+		button:disabled,
+		select:disabled,
+		input:disabled {
+			opacity: 0.6;
+			cursor: not-allowed;
+		}
+
+		.note-empty {
+			color: var(--muted);
+		}
+
+		.transport {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			margin-bottom: 14px;
+		}
+
+		.screen {
+			display: none;
+		}
+
+		.screen.active {
+			display: block;
+		}
+
+		.dual-grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 260px;
+			gap: 10px;
+		}
+
+		.vu-area {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 14px;
+			align-items: end;
+			min-height: 210px;
+			padding: 10px 8px 2px;
+		}
+
+		.vu-column {
+			display: grid;
+			gap: 5px;
+			align-content: end;
+			justify-items: center;
+		}
+
+		.vu-bar {
+			width: 100%;
+			height: 150px;
+			border: 1px solid var(--line);
+			background: repeating-linear-gradient(to top, #101845 0 5px, #000 5px 7px);
+			position: relative;
+			overflow: hidden;
+		}
+
+		.vu-fill {
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background:
+				repeating-linear-gradient(to top, transparent 0 5px, #000 5px 7px),
+				linear-gradient(to top, #00aa55 0 64%, #ffff55 64% 86%, #ff5555 86%);
+			background-size: 100% 147px;
+			background-position: bottom;
+			height: 0%;
+		}
+
+		.vu-label {
+			color: var(--cyan);
+		}
+
+		.order-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(7ch, 1fr));
+			gap: 2px 8px;
+		}
+
+		.order-item {
+			padding: 2px 4px;
+			border: 1px solid transparent;
+		}
+
+		.order-item.active {
+			border-color: var(--amber);
+			color: var(--amber);
+			background: rgba(255, 207, 50, 0.08);
+		}
+
+		.help-list {
+			display: grid;
+			gap: 4px;
+		}
+
+		.font-credit a {
+			color: var(--cyan);
+		}
+
+		.help-row {
+			display: grid;
+			grid-template-columns: 68px 1fr;
+			gap: 8px;
+		}
+
+		.key {
+			color: var(--amber);
+		}
+
+		.statusbar {
+			border-top: 2px solid var(--line);
+			border-bottom: 0;
+			padding: 5px 10px;
+			display: grid;
+			grid-template-columns: 1fr auto auto;
+			gap: 12px;
+			color: #cfd7ff;
+		}
+
+		.tight {
+			line-height: 1.2;
+		}
+
+		#patternTable {
+			table-layout: fixed;
+			min-width: 57ch;
+		}
+
+		.pattern-window.live {
+			max-height: none;
+		}
+
+		#patternTable th,
+		#patternTable td {
+			height: 24px;
+			line-height: 20px;
+			padding: 2px 5px;
+			border-right: 1px solid #000080;
+			border-bottom: 0;
+			white-space: nowrap;
+		}
+
+		#patternTable :is(th, td):first-child {
+			width: 5ch;
+			color: #55ffff;
+		}
+
+		#patternTable .beat-row {
+			background: #080830;
+		}
+
+		#patternTable .live-row {
+			background: #0000aa;
+			outline: 1px solid #55ffff;
+			outline-offset: -1px;
+		}
+
+		#patternTable .live-row td:first-child {
+			background: #55ffff;
+			color: #000080;
+		}
+
+		.tracker-note {
+			display: inline-block;
+			width: 5ch;
+			color: #fff;
+		}
+
+		.tracker-sample {
+			color: #55ffff;
+		}
+
+		.tracker-effect {
+			color: #ffff55;
+		}
+
+		#patternTable .note-empty {
+			color: var(--muted);
+		}
+
+		.scope-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 10px;
+		}
+
+		.scope-panel {
+			border: 1px solid var(--line-soft);
+			padding: 6px;
+			background: #000;
+		}
+
+		.scope-canvas {
+			display: block;
+			width: 100%;
+			height: 120px;
+			background:
+				repeating-linear-gradient(180deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 12px),
+				repeating-linear-gradient(90deg, rgba(26,54,255,0.16) 0 1px, transparent 1px 20px),
+				#000;
+			border: 1px solid var(--line);
+			image-rendering: pixelated;
+		}
+
+		.scope-master {
+			margin-top: 10px;
+		}
+
+		.scope-master .scope-canvas {
+			height: 220px;
+		}
+
+		.scope-meta {
+			margin-top: 6px;
+			color: var(--cyan);
+		}
+
+		.hidden-panel {
+			display: none;
+		}
+
+		@media (max-width: 900px) {
+			.content-grid,
+			.dual-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.table-wrap {
+				max-height: none;
+			}
+
+			.topbar {
+				grid-template-columns: 1fr;
+				text-align: left;
+			}
+
+			.topbar-center,
+			.topbar-right {
+				text-align: left;
+			}
+		}
+
+		@media (max-width: 540px) {
+			.statusbar {
+				grid-template-columns: minmax(0, 1fr) auto;
+			}
+
+			#footerHint {
+				grid-column: 1 / -1;
+			}
+
+			#footerModule {
+				overflow-wrap: anywhere;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<div class="shell">
+			<header class="topbar mono">
+				<div class="brand">mps play</div>
+				<div class="topbar-center" id="headerTitle">4ch module player for the browser</div>
+				<div class="topbar-right" id="headerClock">screen 1</div>
+			</header>
+
+			<div class="content-grid">
+				<aside class="sidebar">
+					<section class="panel">
+						<h2 class="panel-title mono">module / transport</h2>
+						<div class="panel-inner input-wrap">
+							<input id="fileInput" type="file" accept=".mod,.MOD,.nst,.NST,application/octet-stream,audio/mod">
+							<div class="transport">
+								<button id="playButton" disabled>Play</button>
+								<button id="stopButton" disabled>Stop</button>
+								<button id="resetButton" disabled>Reset</button>
+							</div>
+							<div class="transport">
+								<button id="tickButton" disabled>Tick</button>
+								<button id="rowButton" disabled>Row</button>
+								<button id="mixTickButton" disabled>Mix Tick</button>
+							</div>
+							<div class="status mono" id="status" data-tone="neutral">Load a local module to begin.</div>
+						</div>
+					</section>
+
+					<section class="panel">
+						<h2 class="panel-title mono">song stats</h2>
+						<div class="panel-inner">
+							<div class="section-title">
+								<span class="mono">format</span>
+								<span id="formatBadge" class="badge mono">waiting</span>
+							</div>
+							<table class="kv mono" id="summaryTable">
+								<tbody>
+									<tr><td>Title</td><td>-</td></tr>
+									<tr><td>Channels</td><td>-</td></tr>
+									<tr><td>Sample count</td><td>-</td></tr>
+									<tr><td>Song length</td><td>-</td></tr>
+									<tr><td>Restart</td><td>-</td></tr>
+									<tr><td>Patterns</td><td>-</td></tr>
+									<tr><td>Tag</td><td>-</td></tr>
+									<tr><td>Size</td><td>-</td></tr>
+									<tr><td>Speed / BPM</td><td>-</td></tr>
+								</tbody>
+							</table>
+						</div>
+					</section>
+
+					<section class="panel">
+						<h2 class="panel-title mono">order list</h2>
+						<div class="panel-inner">
+							<div class="section-title">
+								<span class="mono">active sequence</span>
+								<span id="orderCountBadge" class="badge mono">0</span>
+							</div>
+							<div id="orderView" class="order-list mono note-empty">No data.</div>
+						</div>
+					</section>
+				</aside>
+
+				<section class="main-stack">
+					<section class="screen active" data-screen="1">
+						<header class="hero-logo">
+							<div class="hero-wordmark">
+								<h1 class="hero-logo-title" aria-label="MPS Play"><canvas id="wordmark" width="94" height="16" aria-hidden="true">MPS PLAY</canvas></h1>
+								<div class="hero-logo-sub mono">4-channel MOD player</div>
+							</div>
+							<div class="hero-scene" aria-hidden="true">
+								<div class="hero-grid"></div>
+								<div class="hero-cube"><div class="hero-cube-face"></div></div>
+							</div>
+						</header>
+
+						<div class="main-track mono">
+							<span class="key">MODULE</span>
+							<strong id="mainTrackName">No module loaded</strong>
+						</div>
+
+						<div class="dual-grid">
+							<section class="panel">
+								<h2 class="panel-title mono">channel levels</h2>
+								<div class="panel-inner">
+									<div id="vuArea" class="vu-area"></div>
+								</div>
+							</section>
+
+							<section class="panel">
+								<h2 class="panel-title mono">playback position</h2>
+								<div class="panel-inner">
+									<table class="kv mono" id="engineTable">
+										<tbody>
+											<tr><td>Order</td><td>-</td></tr>
+											<tr><td>Row</td><td>-</td></tr>
+											<tr><td>Tick</td><td>-</td></tr>
+											<tr><td>Pattern</td><td>-</td></tr>
+											<tr><td>Speed</td><td>-</td></tr>
+											<tr><td>BPM</td><td>-</td></tr>
+											<tr><td>Tick ms</td><td>-</td></tr>
+											<tr><td>State</td><td>-</td></tr>
+										</tbody>
+									</table>
+								</div>
+							</section>
+						</div>
+					</section>
+
+					<section class="screen" data-screen="2">
+						<section class="panel">
+							<h2 class="panel-title mono">live pattern view</h2>
+							<div class="panel-inner">
+								<div class="pattern-picker">
+									<select id="patternSelect" disabled></select>
+									<span class="badge mono" id="patternMetaBadge">no data</span>
+									<span class="badge mono">auto follow</span>
+								</div>
+								<div class="table-wrap pattern-window" id="patternWindow">
+									<table class="table mono" id="patternTable">
+										<thead></thead>
+										<tbody></tbody>
+									</table>
+								</div>
+							</div>
+						</section>
+					</section>
+
+					<section class="screen" data-screen="3">
+						<section class="panel">
+							<h2 class="panel-title mono">sample directory</h2>
+							<div class="panel-inner">
+								<div class="section-title">
+									<span class="mono">loaded instruments</span>
+									<span class="badge mono" id="sampleCountBadge">0</span>
+								</div>
+								<div class="table-wrap">
+									<table class="table mono" id="samplesTable">
+										<thead>
+											<tr>
+												<th>#</th>
+												<th>Name</th>
+												<th>Length</th>
+												<th>Finetune</th>
+												<th>Volume</th>
+												<th>Loop Start</th>
+												<th>Loop Length</th>
+											</tr>
+										</thead>
+										<tbody></tbody>
+									</table>
+								</div>
+							</div>
+						</section>
+					</section>
+
+					<section class="screen" data-screen="4">
+						<section class="panel">
+							<h2 class="panel-title mono">channel monitor</h2>
+							<div class="panel-inner">
+								<div class="table-wrap">
+									<table class="table mono" id="channelsTable">
+										<thead>
+											<tr>
+												<th>CH</th>
+												<th>Sample</th>
+												<th>Note</th>
+												<th>Period</th>
+												<th>Volume</th>
+												<th>Effect</th>
+												<th>Triggered</th>
+											</tr>
+										</thead>
+										<tbody></tbody>
+									</table>
+								</div>
+							</div>
+						</section>
+					</section>
+
+					<section class="screen" data-screen="5">
+						<section class="panel">
+							<h2 class="panel-title mono">engine diagnostics</h2>
+							<div class="panel-inner">
+								<div class="section-title">
+									<span class="mono">engine state</span>
+									<span class="badge mono" id="engineBadge">idle</span>
+								</div>
+								<table class="kv mono" id="engineTableMirror">
+									<tbody>
+										<tr><td>Order</td><td>-</td></tr>
+										<tr><td>Row</td><td>-</td></tr>
+										<tr><td>Tick</td><td>-</td></tr>
+										<tr><td>Pattern</td><td>-</td></tr>
+										<tr><td>Speed</td><td>-</td></tr>
+										<tr><td>BPM</td><td>-</td></tr>
+										<tr><td>Tick ms</td><td>-</td></tr>
+										<tr><td>State</td><td>-</td></tr>
+									</tbody>
+								</table>
+							</div>
+						</section>
+					</section>
+
+					<section class="screen" data-screen="6">
+						<section class="panel">
+							<h2 class="panel-title mono">software mixer</h2>
+							<div class="panel-inner">
+								<div class="transport">
+									<button id="mixSecondButton" disabled>Mix 1 Second</button>
+									<button id="resetMixerButton" disabled>Reset Mixer</button>
+								</div>
+								<div class="section-title">
+									<span class="mono">mixer state</span>
+									<span class="badge mono" id="mixerBadge">idle</span>
+								</div>
+								<table class="kv mono" id="mixerTable">
+									<tbody>
+										<tr><td>Sample Rate</td><td>-</td></tr>
+										<tr><td>Master Gain</td><td>-</td></tr>
+										<tr><td>Rendered Frames</td><td>-</td></tr>
+										<tr><td>Rendered Ticks</td><td>-</td></tr>
+										<tr><td>Tick Frames</td><td>-</td></tr>
+										<tr><td>Peak L/R</td><td>-</td></tr>
+										<tr><td>Active Voices</td><td>-</td></tr>
+										<tr><td>Last Buffer</td><td>-</td></tr>
+									</tbody>
+								</table>
+							</div>
+						</section>
+					</section>
+
+					<section class="screen" data-screen="7">
+						<section class="panel">
+							<h2 class="panel-title mono">module info / warnings</h2>
+							<div class="panel-inner">
+								<div id="warningsView" class="mono tight note-empty">No warnings.</div>
+							</div>
+						</section>
+					</section>
+
+					<section class="screen" data-screen="8">
+						<section class="panel">
+							<h2 class="panel-title mono">scope / output monitor</h2>
+							<div class="panel-inner">
+								<div class="scope-grid">
+									<div class="scope-panel">
+										<canvas id="scopeCh1" class="scope-canvas" width="540" height="120"></canvas>
+										<div class="scope-meta mono">channel 1</div>
+									</div>
+									<div class="scope-panel">
+										<canvas id="scopeCh2" class="scope-canvas" width="540" height="120"></canvas>
+										<div class="scope-meta mono">channel 2</div>
+									</div>
+									<div class="scope-panel">
+										<canvas id="scopeCh3" class="scope-canvas" width="540" height="120"></canvas>
+										<div class="scope-meta mono">channel 3</div>
+									</div>
+									<div class="scope-panel">
+										<canvas id="scopeCh4" class="scope-canvas" width="540" height="120"></canvas>
+										<div class="scope-meta mono">channel 4</div>
+									</div>
+								</div>
+								<div class="scope-panel scope-master">
+									<canvas id="scopeMaster" class="scope-canvas" width="1120" height="220"></canvas>
+									<div class="scope-meta mono">master stereo overlay / left green / right cyan</div>
+									</div>
+								<div class="status mono" id="scopeStatus" data-tone="neutral">Scopes follow the latest mixed stereo buffer.</div>
+							</div>
+						</section>
+					</section>
+
+					<section class="screen" data-screen="9">
+						<section class="panel">
+							<h2 class="panel-title mono">help</h2>
+							<div class="panel-inner help-list mono">
+								<div class="help-row"><span class="key">1</span><span>main screen</span></div>
+								<div class="help-row"><span class="key">2</span><span>pattern inspector</span></div>
+								<div class="help-row"><span class="key">3</span><span>sample list</span></div>
+								<div class="help-row"><span class="key">4</span><span>channel monitor</span></div>
+								<div class="help-row"><span class="key">5</span><span>engine diagnostics</span></div>
+								<div class="help-row"><span class="key">6</span><span>mixer diagnostics</span></div>
+								<div class="help-row"><span class="key">7</span><span>module warnings / info</span></div>
+								<div class="help-row"><span class="key">8</span><span>channel and stereo scopes</span></div>
+								<div class="help-row"><span class="key">9</span><span>help screen</span></div>
+								<div class="help-row"><span class="key">space</span><span>play / stop</span></div>
+								<p class="font-credit">IBM VGA 9x16 by <a href="https://int10h.org/oldschool-pc-fonts/">VileR / Oldschool PC Font Pack</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+							</div>
+						</section>
+					</section>
+				</section>
+			</div>
+
+			<nav class="screen-tabs mono" aria-label="Player screens">
+				<button type="button" class="screen-tab active" data-screen="1" aria-current="true"><kbd>1</kbd> Main</button>
+				<button type="button" class="screen-tab" data-screen="2"><kbd>2</kbd> Pattern</button>
+				<button type="button" class="screen-tab" data-screen="3"><kbd>3</kbd> Samples</button>
+				<button type="button" class="screen-tab" data-screen="4"><kbd>4</kbd> Channels</button>
+				<button type="button" class="screen-tab" data-screen="5"><kbd>5</kbd> Engine</button>
+				<button type="button" class="screen-tab" data-screen="6"><kbd>6</kbd> Mixer</button>
+				<button type="button" class="screen-tab" data-screen="7"><kbd>7</kbd> Info</button>
+				<button type="button" class="screen-tab" data-screen="8"><kbd>8</kbd> Scope</button>
+				<button type="button" class="screen-tab" data-screen="9"><kbd>9</kbd> Help</button>
+			</nav>
+
+			<footer class="statusbar mono">
+				<div id="footerHint">Inspired by DOS era MOD players. Not a direct copy.</div>
+				<div id="footerModule">No module loaded</div>
+				<div id="footerScreen">Screen 1/9</div>
+			</footer>
+		</div>
+	</main>
+
+	<script>
+		const KNOWN_4CH_TAGS = {
+			"M.K.": { sampleCount: 31, label: "ProTracker 4ch" },
+			"M!K!": { sampleCount: 31, label: "ProTracker 4ch (>64 patterns)" },
+			"FLT4": { sampleCount: 31, label: "StarTrekker 4ch" },
+			"4CHN": { sampleCount: 31, label: "FastTracker 4ch" }
+		};
+
+		const NOTE_NAMES = ["C-", "C#", "D-", "D#", "E-", "F-", "F#", "G-", "G#", "A-", "A#", "B-"];
+		const SCREEN_LABELS = {
+			1: "main",
+			2: "pattern",
+			3: "samples",
+			4: "channels",
+			5: "engine",
+			6: "mixer",
+			7: "info",
+			8: "scope",
+			9: "help"
+		};
+		const state = {
+			module: null,
+			engine: null,
+			mixer: null,
+			audio: null,
+			playTimer: null,
+			screen: 1
+		};
+
+		const fileInput = document.getElementById("fileInput");
+		const statusBox = document.getElementById("status");
+		const formatBadge = document.getElementById("formatBadge");
+		const summaryTable = document.getElementById("summaryTable");
+		const engineTable = document.getElementById("engineTable");
+		const engineTableMirror = document.getElementById("engineTableMirror");
+		const mixerTable = document.getElementById("mixerTable");
+		const orderView = document.getElementById("orderView");
+		const warningsView = document.getElementById("warningsView");
+		const samplesTableBody = document.querySelector("#samplesTable tbody");
+		const channelsTableBody = document.querySelector("#channelsTable tbody");
+		const vuArea = document.getElementById("vuArea");
+		const sampleCountBadge = document.getElementById("sampleCountBadge");
+		const orderCountBadge = document.getElementById("orderCountBadge");
+		const patternSelect = document.getElementById("patternSelect");
+		const patternTableHead = document.querySelector("#patternTable thead");
+		const patternTableBody = document.querySelector("#patternTable tbody");
+		const patternWindow = document.getElementById("patternWindow");
+		const patternMetaBadge = document.getElementById("patternMetaBadge");
+		const scopeCh1 = document.getElementById("scopeCh1");
+		const scopeCh2 = document.getElementById("scopeCh2");
+		const scopeCh3 = document.getElementById("scopeCh3");
+		const scopeCh4 = document.getElementById("scopeCh4");
+		const scopeMaster = document.getElementById("scopeMaster");
+		const scopeStatus = document.getElementById("scopeStatus");
+		const engineBadge = document.getElementById("engineBadge");
+		const playButton = document.getElementById("playButton");
+		const stopButton = document.getElementById("stopButton");
+		const tickButton = document.getElementById("tickButton");
+		const rowButton = document.getElementById("rowButton");
+		const resetButton = document.getElementById("resetButton");
+		const mixerBadge = document.getElementById("mixerBadge");
+		const mixTickButton = document.getElementById("mixTickButton");
+		const mixSecondButton = document.getElementById("mixSecondButton");
+		const resetMixerButton = document.getElementById("resetMixerButton");
+		const screenTabs = Array.from(document.querySelectorAll(".screen-tab"));
+		const screens = Array.from(document.querySelectorAll(".screen"));
+		const headerTitle = document.getElementById("headerTitle");
+		const mainTrackName = document.getElementById("mainTrackName");
+		const headerClock = document.getElementById("headerClock");
+		const footerHint = document.getElementById("footerHint");
+		const footerModule = document.getElementById("footerModule");
+		const footerScreen = document.getElementById("footerScreen");
+
+		fileInput.addEventListener("change", async (event) => {
+			const file = event.target.files?.[0];
+			if (!file) {
+				return;
+			}
+
+			setStatus("Loading module and decoding header...");
+
+			try {
+				const buffer = await file.arrayBuffer();
+				const parsed = parseModFile(buffer, file.name);
+				state.module = parsed;
+				state.engine = new ModEngine(parsed);
+				state.mixer = new SoftwareMixer(parsed, state.engine);
+				stopPlaybackLoop();
+				renderModule(parsed);
+				renderEngine();
+				renderMixer();
+				updateHeaderFooter();
+				setStatus(`Loaded: ${file.name}`, "ok");
+			} catch (error) {
+				console.error(error);
+				state.module = null;
+				state.engine = null;
+				state.mixer = null;
+				stopPlaybackLoop();
+				resetViews();
+				updateHeaderFooter();
+				setStatus(`Parser error: ${error.message}`, "error");
+			}
+		});
+
+		patternSelect.addEventListener("change", () => {
+			if (!state.module) {
+				return;
+			}
+
+			renderPattern(state.module, Number(patternSelect.value));
+		});
+
+		screenTabs.forEach((tab) => {
+			tab.addEventListener("click", () => {
+				setActiveScreen(Number(tab.dataset.screen));
+			});
+		});
+
+		document.addEventListener("keydown", async (event) => {
+			if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) {
+				return;
+			}
+
+			if (/^[1-9]$/.test(event.key)) {
+				setActiveScreen(Number(event.key));
+				return;
+			}
+
+			if (event.code === "Space" && !event.repeat && !(event.target instanceof HTMLButtonElement)) {
+				event.preventDefault();
+				if (state.playTimer) {
+					stopPlaybackLoop();
+					renderEngine();
+					renderMixer();
+				} else if (state.engine && !state.engine.ended) {
+					try {
+						await startPlaybackLoop();
+					} catch (error) {
+						console.error(error);
+						setStatus(`Audio start selhal: ${error.message}`, "error");
+					}
+				}
+			}
+		});
+
+		playButton.addEventListener("click", async () => {
+			try {
+				await startPlaybackLoop();
+			} catch (error) {
+				console.error(error);
+				setStatus(`Audio start selhal: ${error.message}`, "error");
+			}
+		});
+
+		stopButton.addEventListener("click", () => {
+			stopPlaybackLoop();
+			renderEngine();
+			renderMixer();
+		});
+
+		tickButton.addEventListener("click", () => {
+			if (!state.engine) {
+				return;
+			}
+
+			state.engine.stepTick();
+			renderEngine();
+		});
+
+		rowButton.addEventListener("click", () => {
+			if (!state.engine) {
+				return;
+			}
+
+			state.engine.stepRow();
+			renderEngine();
+		});
+
+		resetButton.addEventListener("click", () => {
+			if (!state.module) {
+				return;
+			}
+
+			stopPlaybackLoop();
+			state.engine = new ModEngine(state.module);
+			state.mixer = new SoftwareMixer(state.module, state.engine);
+			renderEngine();
+			renderMixer();
+		});
+
+		mixTickButton.addEventListener("click", () => {
+			if (!state.mixer) {
+				return;
+			}
+
+			state.mixer.renderTick();
+			renderEngine();
+			renderMixer();
+		});
+
+		mixSecondButton.addEventListener("click", () => {
+			if (!state.mixer) {
+				return;
+			}
+
+			state.mixer.renderFrames(state.mixer.sampleRate);
+			renderEngine();
+			renderMixer();
+		});
+
+		resetMixerButton.addEventListener("click", () => {
+			if (!state.module || !state.engine) {
+				return;
+			}
+
+			state.mixer = new SoftwareMixer(state.module, state.engine);
+			renderMixer();
+		});
+
+		function parseModFile(buffer, fileName) {
+			const view = new DataView(buffer);
+			const bytes = new Uint8Array(buffer);
+
+			if (bytes.length < 600) {
+				throw new Error("File is too short to be a valid MOD.");
+			}
+
+			const rawTag = readAscii(bytes, 1080, 4);
+			const detectedFormat = detectFormat(bytes, rawTag);
+			const sampleHeadersOffset = 20;
+			const songLengthOffset = 20 + (detectedFormat.sampleCount * 30);
+			const restartOffset = songLengthOffset + 1;
+			const patternTableOffset = restartOffset + 1;
+			const tagOffset = patternTableOffset + 128;
+			const patternDataOffset = detectedFormat.hasTag ? tagOffset + 4 : tagOffset;
+
+			if (bytes.length < patternDataOffset) {
+				throw new Error("File ends before pattern data starts.");
+			}
+
+			const samples = [];
+			let sampleDataBytes = 0;
+			for (let index = 0; index < detectedFormat.sampleCount; index += 1) {
+				const offset = sampleHeadersOffset + (index * 30);
+				const lengthWords = view.getUint16(offset + 22, false);
+				const repeatOffsetWords = view.getUint16(offset + 26, false);
+				const repeatLengthWords = view.getUint16(offset + 28, false);
+				const finetuneNibble = bytes[offset + 24] & 0x0f;
+				const sample = {
+					index: index + 1,
+					name: cleanText(readAscii(bytes, offset, 22)),
+					lengthBytes: lengthWords * 2,
+					finetuneNibble,
+					finetuneSigned: decodeSignedNibble(finetuneNibble),
+					volume: bytes[offset + 25],
+					repeatOffsetBytes: repeatOffsetWords * 2,
+					repeatLengthBytes: repeatLengthWords * 2,
+					data: new Int8Array(0)
+				};
+				samples.push(sample);
+				sampleDataBytes += sample.lengthBytes;
+			}
+
+			const songLength = bytes[songLengthOffset];
+			const restartPosition = bytes[restartOffset];
+			const patternOrder = Array.from(bytes.slice(patternTableOffset, patternTableOffset + 128));
+			const usedOrder = patternOrder.slice(0, Math.min(songLength, 128));
+			const highestPattern = patternOrder.reduce((max, value) => Math.max(max, value), 0);
+			const patternCount = highestPattern + 1;
+			const patternSizeBytes = detectedFormat.channels * 4 * 64;
+			const patternBytes = patternCount * patternSizeBytes;
+			const sampleDataOffset = patternDataOffset + patternBytes;
+
+			if (sampleDataOffset > bytes.length) {
+				throw new Error("Pattern data exceed file length.");
+			}
+
+			let sampleCursor = sampleDataOffset;
+			samples.forEach((sample) => {
+				const sampleEnd = sampleCursor + sample.lengthBytes;
+				if (sampleEnd > bytes.length) {
+					throw new Error(`Sample ${sample.index} exceeds file length.`);
+				}
+
+				sample.data = new Int8Array(buffer, sampleCursor, sample.lengthBytes);
+				sampleCursor = sampleEnd;
+			});
+
+			const patterns = parsePatterns(
+				bytes,
+				patternDataOffset,
+				patternCount,
+				detectedFormat.channels,
+				detectedFormat.tag
+			);
+
+			const warnings = validateModule({
+				fileName,
+				bytes,
+				rawTag,
+				detectedFormat,
+				samples,
+				songLength,
+				restartPosition,
+				patternOrder,
+				patternCount,
+				patternBytes,
+				sampleDataOffset,
+				sampleDataBytes
+			});
+
+			return {
+				fileName,
+				sizeBytes: bytes.length,
+				title: cleanText(readAscii(bytes, 0, 20)),
+				tag: detectedFormat.tag,
+				rawTag,
+				formatLabel: detectedFormat.label,
+				channels: detectedFormat.channels,
+				sampleCount: detectedFormat.sampleCount,
+				songLength,
+				restartPosition,
+				patternOrder,
+				usedOrder,
+				patternCount,
+				patternDataOffset,
+				sampleDataOffset,
+				samples,
+				patterns,
+				warnings
+			};
+		}
+
+		function detectFormat(bytes, rawTag) {
+			if (KNOWN_4CH_TAGS[rawTag]) {
+				return {
+					...KNOWN_4CH_TAGS[rawTag],
+					channels: 4,
+					tag: rawTag,
+					hasTag: true
+				};
+			}
+
+			if (looksLike31SampleHeader(bytes)) {
+				return {
+					channels: 4,
+					sampleCount: 31,
+					label: "31-sample 4ch variant",
+					tag: rawTag,
+					hasTag: true
+				};
+			}
+
+			return {
+				channels: 4,
+				sampleCount: 15,
+				label: "NoiseTracker 15-sample variant",
+				tag: "(none)",
+				hasTag: false
+			};
+		}
+
+		function looksLike31SampleHeader(bytes) {
+			if (bytes.length < 1084) {
+				return false;
+			}
+
+			for (let i = 0; i < 31; i += 1) {
+				const offset = 20 + (i * 30);
+				const volume = bytes[offset + 25];
+				if (volume > 64) {
+					return false;
+				}
+			}
+
+			return true;
+		}
+
+		function parsePatterns(bytes, offset, patternCount, channels, tag) {
+			const patterns = [];
+
+			const patternSize = channels * 4 * 64;
+			for (let patternIndex = 0; patternIndex < patternCount; patternIndex += 1) {
+				const rows = [];
+				const patternOffset = offset + (patternIndex * patternSize);
+
+				for (let rowIndex = 0; rowIndex < 64; rowIndex += 1) {
+					const row = [];
+
+					for (let channelIndex = 0; channelIndex < channels; channelIndex += 1) {
+						const noteOffset = patternOffset + ((rowIndex * channels + channelIndex) * 4);
+						row.push(parseNote(bytes, noteOffset));
+					}
+
+					rows.push(row);
+				}
+
+				patterns.push(rows);
+			}
+
+			return patterns;
+		}
+
+		function parseNote(bytes, offset) {
+			const b0 = bytes[offset];
+			const b1 = bytes[offset + 1];
+			const b2 = bytes[offset + 2];
+			const b3 = bytes[offset + 3];
+			const sampleNumber = (b0 & 0xf0) | ((b2 & 0xf0) >> 4);
+			const period = ((b0 & 0x0f) << 8) | b1;
+			const effect = b2 & 0x0f;
+			const effectParam = b3;
+
+			return {
+				sampleNumber,
+				period,
+				effect,
+				effectParam,
+				effectHex: `${effect.toString(16).toUpperCase()}${effectParam.toString(16).toUpperCase().padStart(2, "0")}`,
+				noteName: periodToNoteName(period)
+			};
+		}
+
+		function validateModule(data) {
+			const warnings = [];
+			const { detectedFormat, rawTag, samples, songLength, restartPosition, patternCount, sampleDataOffset, sampleDataBytes, bytes } = data;
+
+			if (detectedFormat.hasTag && !KNOWN_4CH_TAGS[rawTag]) {
+				warnings.push(`Unknown or unverified 4-channel tag "${rawTag}" - assuming a 31-sample 4ch MOD.`);
+			}
+
+			if (songLength === 0) {
+				warnings.push("Song length is 0.");
+			}
+
+			if (songLength > 128) {
+				warnings.push(`Song length ${songLength} is outside the normal 0-128 range.`);
+			}
+
+			if (restartPosition < 127 && restartPosition >= songLength && songLength > 0) {
+				warnings.push(`Restart position ${restartPosition} is outside the active pattern order range.`);
+			}
+
+			if (patternCount > 128) {
+				warnings.push(`Pattern count ${patternCount} is above the normal limit of 128.`);
+			}
+
+			samples.forEach((sample) => {
+				if (sample.volume > 64) {
+					warnings.push(`Sample ${sample.index} has volume ${sample.volume}, above the 0-64 range.`);
+				}
+
+				if (sample.repeatLengthBytes > 2 && sample.repeatOffsetBytes + sample.repeatLengthBytes > sample.lengthBytes) {
+					warnings.push(`Sample ${sample.index} has a loop outside sample length.`);
+				}
+			});
+
+			const trailingBytes = bytes.length - (sampleDataOffset + sampleDataBytes);
+			if (trailingBytes < 0) {
+				warnings.push("Total sample lengths exceed file size.");
+			} else if (trailingBytes > 0) {
+				warnings.push(`${trailingBytes} trailing bytes remain after sample data.`);
+			}
+
+			return warnings;
+		}
+
+		function renderModule(module) {
+			formatBadge.textContent = module.formatLabel;
+			orderCountBadge.textContent = `${module.usedOrder.length} položek`;
+			sampleCountBadge.textContent = String(module.samples.length);
+
+			setSummaryRows([
+				module.title || "(untitled)",
+				String(module.channels),
+				String(module.sampleCount),
+				String(module.songLength),
+				module.restartPosition >= 127 ? "127+ = stop" : String(module.restartPosition),
+				String(module.patternCount),
+				module.tag,
+				formatBytes(module.sizeBytes),
+				`${DEFAULT_SPEED} / ${DEFAULT_BPM}`
+			]);
+
+			renderOrderList(module);
+
+			if (module.warnings.length > 0) {
+				warningsView.textContent = module.warnings.join("\n");
+				warningsView.classList.remove("note-empty");
+			} else {
+				warningsView.textContent = "No warnings.";
+				warningsView.classList.remove("note-empty");
+			}
+
+			renderSamples(module.samples);
+			renderPatternSelect(module);
+			updateHeaderFooter();
+			updateTransportButtons();
+		}
+
+		function renderOrderList(module) {
+			if (!module.usedOrder.length) {
+				orderView.textContent = "No active pattern order data.";
+				orderView.classList.add("note-empty");
+				return;
+			}
+
+			orderView.classList.remove("note-empty");
+			orderView.innerHTML = module.usedOrder.map((value, index) => {
+				const active = state.engine && state.engine.orderIndex === index ? "active" : "";
+				return `<div class="order-item ${active}">${String(index).padStart(2, "0")}:${String(value).padStart(2, "0")}</div>`;
+			}).join("");
+		}
+
+		function renderSamples(samples) {
+			samplesTableBody.innerHTML = "";
+
+			samples.forEach((sample) => {
+				const row = document.createElement("tr");
+				row.innerHTML = `
+					<td class="mono">${sample.index}</td>
+					<td>${escapeHtml(sample.name || "-")}</td>
+					<td class="mono">${sample.lengthBytes}</td>
+					<td class="mono">${sample.finetuneSigned}</td>
+					<td class="mono">${sample.volume}</td>
+					<td class="mono">${sample.repeatOffsetBytes}</td>
+					<td class="mono">${sample.repeatLengthBytes}</td>
+				`;
+				samplesTableBody.appendChild(row);
+			});
+		}
+
+		function renderPatternSelect(module) {
+			patternSelect.innerHTML = "";
+			patternSelect.disabled = module.patternCount === 0;
+
+			for (let index = 0; index < module.patternCount; index += 1) {
+				const option = document.createElement("option");
+				option.value = String(index);
+				option.textContent = `Pattern ${index}`;
+				patternSelect.appendChild(option);
+			}
+
+			renderPattern(module, 0);
+		}
+
+		function renderPattern(module, patternIndex) {
+			const pattern = module.patterns[patternIndex];
+			if (!pattern) {
+				patternWindow.classList.remove("live");
+				patternMetaBadge.textContent = "no data";
+				patternTableHead.innerHTML = "";
+				patternTableBody.innerHTML = "";
+				return;
+			}
+
+			const activePattern = state.engine?.getCurrentPatternIndex?.() ?? -1;
+			const activeRow = activePattern === patternIndex ? state.engine?.row ?? -1 : -1;
+			patternWindow.classList.toggle("live", activeRow >= 0);
+			if (activeRow >= 0) {
+				patternWindow.scrollTop = 0;
+			}
+			patternMetaBadge.textContent = activeRow >= 0
+				? `pattern ${patternIndex} / live row ${activeRow.toString().padStart(2, "0")}`
+				: `pattern ${patternIndex}, 64 rows, ${module.channels} channels`;
+			const visibleRows = activeRow >= 0
+				? Array.from({ length: 21 }, (_, index) => activeRow + index - 10)
+				: Array.from({ length: pattern.length }, (_, index) => index);
+
+			const headRow = document.createElement("tr");
+			const rowHead = document.createElement("th");
+			rowHead.textContent = "Row";
+			headRow.appendChild(rowHead);
+
+			for (let channel = 0; channel < module.channels; channel += 1) {
+				const cell = document.createElement("th");
+				cell.textContent = `CH${channel + 1}`;
+				headRow.appendChild(cell);
+			}
+
+			patternTableHead.innerHTML = "";
+			patternTableHead.appendChild(headRow);
+
+			patternTableBody.innerHTML = "";
+			visibleRows.forEach((rowIndex) => {
+				const row = pattern[rowIndex];
+				const tr = document.createElement("tr");
+				if (!row) {
+					tr.setAttribute("aria-hidden", "true");
+					for (let column = 0; column <= module.channels; column += 1) {
+						tr.appendChild(document.createElement("td"));
+					}
+					patternTableBody.appendChild(tr);
+					return;
+				}
+				tr.classList.toggle("beat-row", rowIndex % 4 === 0);
+				if (rowIndex === activeRow) {
+					tr.classList.add("live-row");
+				}
+				const rowLabel = document.createElement("td");
+				rowLabel.className = "mono";
+				rowLabel.textContent = String(rowIndex).padStart(2, "0");
+				tr.appendChild(rowLabel);
+
+				row.forEach((note) => {
+					const cell = document.createElement("td");
+					renderNoteCell(cell, note);
+					tr.appendChild(cell);
+				});
+
+				patternTableBody.appendChild(tr);
+			});
+		}
+
+		function renderEngine() {
+			if (!state.engine) {
+				setEngineRows(["-", "-", "-", "-", "-", "-", "-", "-"]);
+				setEngineMirrorRows(["-", "-", "-", "-", "-", "-", "-", "-"]);
+				channelsTableBody.innerHTML = "";
+				renderVu();
+				engineBadge.textContent = "idle";
+				updateHeaderFooter();
+				updateTransportButtons();
+				return;
+			}
+
+			const snapshot = state.engine.getSnapshot();
+			const patternNumber = state.module?.usedOrder[snapshot.orderIndex] ?? snapshot.patternIndex ?? 0;
+
+			setEngineRows([
+				String(snapshot.orderIndex),
+				String(snapshot.row),
+				String(snapshot.tick),
+				String(patternNumber),
+				String(snapshot.speed),
+				String(snapshot.bpm),
+				`${snapshot.tickDurationMs.toFixed(2)} ms`,
+				snapshot.isPlaying ? "running" : snapshot.ended ? "ended" : "stopped"
+			]);
+			setEngineMirrorRows([
+				String(snapshot.orderIndex),
+				String(snapshot.row),
+				String(snapshot.tick),
+				String(patternNumber),
+				String(snapshot.speed),
+				String(snapshot.bpm),
+				`${snapshot.tickDurationMs.toFixed(2)} ms`,
+				snapshot.isPlaying ? "running" : snapshot.ended ? "ended" : "stopped"
+			]);
+
+			engineBadge.textContent = snapshot.isPlaying ? "running" : snapshot.ended ? "ended" : "ready";
+			renderChannels(snapshot.channels);
+			renderVu(snapshot.channels);
+			if (state.module) {
+				renderOrderList(state.module);
+				patternSelect.value = String(snapshot.patternIndex);
+				renderPattern(state.module, Number(patternSelect.value || 0));
+			}
+			updateHeaderFooter();
+			updateTransportButtons();
+		}
+
+		function renderMixer() {
+			if (!state.mixer) {
+				setMixerRows(["-", "-", "-", "-", "-", "-", "-", "-"]);
+				mixerBadge.textContent = "idle";
+				updateTransportButtons();
+				return;
+			}
+
+			const snapshot = state.mixer.getSnapshot();
+			setMixerRows([
+				String(snapshot.sampleRate),
+				snapshot.masterGain.toFixed(2),
+				String(snapshot.renderedFrames),
+				String(snapshot.renderedTicks),
+				String(snapshot.lastTickFrames),
+				`${snapshot.peakLeft.toFixed(4)} / ${snapshot.peakRight.toFixed(4)}`,
+				String(snapshot.activeVoices),
+				snapshot.lastBufferSummary
+			]);
+			mixerBadge.textContent = snapshot.renderedFrames > 0 ? "rendered" : "ready";
+			renderScope(snapshot.channelScopes, snapshot.lastLeft, snapshot.lastRight);
+			updateHeaderFooter();
+			updateTransportButtons();
+		}
+
+		function renderVu(channels = []) {
+			vuArea.innerHTML = "";
+
+			for (let index = 0; index < 4; index += 1) {
+				const channel = channels[index];
+				const volume = channel?.period ? channel.volume : 0;
+				const level = Math.max(0, Math.min(100, Math.round((volume / 64) * 100)));
+				const column = document.createElement("div");
+				column.className = "vu-column mono";
+				column.innerHTML = `
+					<div class="vu-label">CH${index + 1}</div>
+					<div class="vu-bar"><div class="vu-fill" style="height:${level}%"></div></div>
+					<div class="vu-label">${escapeHtml(channel?.noteName || "...")}</div>
+				`;
+				vuArea.appendChild(column);
+			}
+		}
+
+		function renderScope(channelScopes, leftBuffer, rightBuffer) {
+			drawScope(scopeCh1, channelScopes?.[0], "#ffcf32");
+			drawScope(scopeCh2, channelScopes?.[1], "#ff3d39");
+			drawScope(scopeCh3, channelScopes?.[2], "#9f66ff");
+			drawScope(scopeCh4, channelScopes?.[3], "#00ff62");
+			drawStereoScope(scopeMaster, leftBuffer, rightBuffer);
+			scopeStatus.textContent = leftBuffer && leftBuffer.length
+				? `Latest stereo buffer: ${leftBuffer.length} frames / 4 channel scopes`
+				: "Waiting for mixed stereo buffer.";
+		}
+
+		function drawScope(canvas, buffer, color) {
+			const ctx = canvas.getContext("2d");
+			ctx.fillStyle = "#000";
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+			ctx.strokeStyle = "#1a36ff";
+			ctx.beginPath();
+			ctx.moveTo(0, canvas.height / 2);
+			ctx.lineTo(canvas.width, canvas.height / 2);
+			ctx.stroke();
+
+			if (!buffer || buffer.length === 0) {
+				return;
+			}
+
+			ctx.strokeStyle = color;
+			ctx.beginPath();
+			for (let x = 0; x < canvas.width; x += 1) {
+				const index = Math.min(buffer.length - 1, Math.floor((x / canvas.width) * buffer.length));
+				const value = buffer[index];
+				const y = (canvas.height / 2) - (value * (canvas.height * 0.42));
+				if (x === 0) {
+					ctx.moveTo(x, y);
+				} else {
+					ctx.lineTo(x, y);
+				}
+			}
+			ctx.stroke();
+		}
+
+		function drawStereoScope(canvas, leftBuffer, rightBuffer) {
+			const ctx = canvas.getContext("2d");
+			ctx.fillStyle = "#000";
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+			ctx.strokeStyle = "#1a36ff";
+			ctx.beginPath();
+			ctx.moveTo(0, canvas.height / 2);
+			ctx.lineTo(canvas.width, canvas.height / 2);
+			ctx.stroke();
+
+			if (!leftBuffer || !rightBuffer || leftBuffer.length === 0 || rightBuffer.length === 0) {
+				return;
+			}
+
+			drawWavePath(ctx, canvas, leftBuffer, "#00ff62");
+			drawWavePath(ctx, canvas, rightBuffer, "#00e5ff");
+		}
+
+		function drawWavePath(ctx, canvas, buffer, color) {
+			ctx.strokeStyle = color;
+			ctx.beginPath();
+			for (let x = 0; x < canvas.width; x += 1) {
+				const index = Math.min(buffer.length - 1, Math.floor((x / canvas.width) * buffer.length));
+				const value = buffer[index];
+				const y = (canvas.height / 2) - (value * (canvas.height * 0.42));
+				if (x === 0) {
+					ctx.moveTo(x, y);
+				} else {
+					ctx.lineTo(x, y);
+				}
+			}
+			ctx.stroke();
+		}
+
+		function renderChannels(channels) {
+			channelsTableBody.innerHTML = "";
+
+			channels.forEach((channel) => {
+				const row = document.createElement("tr");
+				row.innerHTML = `
+					<td class="mono">${channel.index + 1}</td>
+					<td>${escapeHtml(channel.sampleName || "-")}</td>
+					<td class="mono">${channel.noteName || "..."}</td>
+					<td class="mono">${channel.period || "-"}</td>
+					<td class="mono">${channel.volume}</td>
+					<td class="mono">${channel.lastEffectHex || "..."}</td>
+					<td class="mono">${channel.triggeredOnCurrentRow ? "yes" : "no"}</td>
+				`;
+				channelsTableBody.appendChild(row);
+			});
+		}
+
+		function updateTransportButtons() {
+			const hasEngine = Boolean(state.engine);
+			const hasMixer = Boolean(state.mixer);
+			const isRunning = Boolean(state.playTimer);
+			const ended = state.engine?.ended ?? false;
+
+			playButton.disabled = !hasEngine || isRunning || ended;
+			stopButton.disabled = !hasEngine || !isRunning;
+			tickButton.disabled = !hasEngine || isRunning || ended;
+			rowButton.disabled = !hasEngine || isRunning || ended;
+			resetButton.disabled = !hasEngine;
+			mixTickButton.disabled = !hasMixer || isRunning || ended;
+			mixSecondButton.disabled = !hasMixer || isRunning || ended;
+			resetMixerButton.disabled = !hasMixer;
+			patternSelect.disabled = isRunning || !state.module?.patternCount;
+		}
+
+		async function startPlaybackLoop() {
+			if (!state.engine || state.playTimer || state.engine.ended) {
+				return;
+			}
+
+			state.audio = state.audio ?? await createAudioOutput();
+			await state.audio.start();
+			state.mixer = new SoftwareMixer(state.module, state.engine, state.audio.sampleRate);
+			state.engine.isPlaying = true;
+			refillAudioBuffers();
+			state.playTimer = window.setInterval(() => {
+				if (!state.engine || !state.mixer || !state.audio) {
+					stopPlaybackLoop();
+					return;
+				}
+
+				refillAudioBuffers();
+				renderEngine();
+				renderMixer();
+				if (state.engine.ended && state.audio.getQueuedFrames() === 0) {
+					stopPlaybackLoop();
+				}
+			}, 30);
+			setStatus("Audio playback running.", "ok");
+			renderEngine();
+			renderMixer();
+			updateTransportButtons();
+		}
+
+		function stopPlaybackLoop() {
+			if (state.playTimer) {
+				window.clearInterval(state.playTimer);
+				state.playTimer = null;
+			}
+
+			if (state.engine) {
+				state.engine.isPlaying = false;
+			}
+
+			if (state.audio) {
+				state.audio.stop();
+			}
+
+			updateTransportButtons();
+		}
+
+		function refillAudioBuffers() {
+			if (!state.audio || !state.mixer) {
+				return;
+			}
+
+			while (state.audio.getQueuedFrames() < state.audio.targetBufferedFrames && !state.engine.ended) {
+				const chunk = state.mixer.renderFrames(state.audio.chunkFrames);
+				state.audio.enqueue(chunk.left, chunk.right);
+			}
+		}
+
+		function renderNoteCell(cell, note) {
+			const pitch = document.createElement("span");
+			const sample = document.createElement("span");
+			const effect = document.createElement("span");
+			pitch.className = "tracker-note";
+			sample.className = "tracker-sample";
+			effect.className = "tracker-effect";
+
+			pitch.textContent = note.noteName?.split("(")[0] ?? "...";
+			if (note.noteName && note.noteName !== pitch.textContent) {
+				pitch.title = note.noteName;
+			}
+			sample.textContent = note.sampleNumber ? note.sampleNumber.toString(16).toUpperCase().padStart(2, "0") : "..";
+			effect.textContent = note.effectHex === "000" ? "..." : note.effectHex;
+			pitch.classList.toggle("note-empty", !note.noteName);
+			sample.classList.toggle("note-empty", !note.sampleNumber);
+			effect.classList.toggle("note-empty", note.effectHex === "000");
+			cell.append(pitch, sample, " ", effect);
+		}
+
+		function periodToNoteName(period) {
+			if (!period) {
+				return null;
+			}
+
+			let bestDistance = Infinity;
+			let bestIndex = -1;
+			let bestFinetune = 0;
+
+			for (let finetune = 0; finetune < PERIOD_TABLES.length; finetune += 1) {
+				for (let i = 0; i < PERIOD_TABLES[finetune].length; i += 1) {
+					const distance = Math.abs(PERIOD_TABLES[finetune][i] - period);
+					if (distance < bestDistance) {
+						bestDistance = distance;
+						bestIndex = i;
+						bestFinetune = finetune;
+					}
+				}
+			}
+
+			if (bestIndex === -1 || bestDistance > 3) {
+				return `p${period}`;
+			}
+
+			const octave = Math.floor(bestIndex / 12);
+			const name = NOTE_NAMES[bestIndex % 12];
+			const fine = decodeTableFinetune(bestFinetune);
+			return `${name}${octave}${fine === 0 ? "" : `(${fine > 0 ? "+" : ""}${fine})`}`;
+		}
+
+		function decodeTableFinetune(index) {
+			return index < 8 ? index : index - 16;
+		}
+
+		function decodeSignedNibble(value) {
+			return value < 8 ? value : value - 16;
+		}
+
+		function readAscii(bytes, offset, length) {
+			return String.fromCharCode(...bytes.slice(offset, offset + length));
+		}
+
+		function cleanText(value) {
+			return value.replace(/\0/g, "").replace(/[^\x20-\x7E]/g, "").trim();
+		}
+
+		function setSummaryRows(values) {
+			const cells = summaryTable.querySelectorAll("tbody tr td:last-child");
+			values.forEach((value, index) => {
+				if (cells[index]) {
+					cells[index].textContent = value;
+				}
+			});
+		}
+
+		function setEngineRows(values) {
+			const cells = engineTable.querySelectorAll("tbody tr td:last-child");
+			values.forEach((value, index) => {
+				if (cells[index]) {
+					cells[index].textContent = value;
+				}
+			});
+		}
+
+		function setEngineMirrorRows(values) {
+			const cells = engineTableMirror.querySelectorAll("tbody tr td:last-child");
+			values.forEach((value, index) => {
+				if (cells[index]) {
+					cells[index].textContent = value;
+				}
+			});
+		}
+
+		function setMixerRows(values) {
+			const cells = mixerTable.querySelectorAll("tbody tr td:last-child");
+			values.forEach((value, index) => {
+				if (cells[index]) {
+					cells[index].textContent = value;
+				}
+			});
+		}
+
+		function setStatus(message, tone = "neutral") {
+			statusBox.textContent = message;
+			statusBox.dataset.tone = tone;
+		}
+
+		function setActiveScreen(screenNumber) {
+			state.screen = screenNumber;
+			screens.forEach((screen) => {
+				screen.classList.toggle("active", Number(screen.dataset.screen) === screenNumber);
+			});
+			screenTabs.forEach((tab) => {
+				const active = Number(tab.dataset.screen) === screenNumber;
+				tab.classList.toggle("active", active);
+				if (active) {
+					tab.setAttribute("aria-current", "true");
+				} else {
+					tab.removeAttribute("aria-current");
+				}
+			});
+			updateHeaderFooter();
+		}
+
+		function updateHeaderFooter() {
+			const screenLabel = SCREEN_LABELS[state.screen];
+			mainTrackName.textContent = state.module?.title || state.module?.fileName || "No module loaded";
+			headerClock.textContent = `screen ${state.screen}`;
+			headerTitle.textContent = state.module
+				? `${state.module.title || state.module.fileName} / ${screenLabel}`
+				: `browser module player / ${screenLabel}`;
+			footerModule.textContent = state.module
+				? `${state.module.fileName} / ${state.module.formatLabel}`
+				: "No module loaded";
+			footerScreen.textContent = `Screen ${state.screen}/9`;
+			footerHint.textContent = state.playTimer
+				? "Realtime playback active."
+				: "Keys 1-9 switch screens. Space toggles playback.";
+		}
+
+		function resetViews() {
+			formatBadge.textContent = "waiting";
+			orderCountBadge.textContent = "0 položek";
+			sampleCountBadge.textContent = "0";
+			patternMetaBadge.textContent = "no data";
+			engineBadge.textContent = "idle";
+			mixerBadge.textContent = "idle";
+			setSummaryRows(["-", "-", "-", "-", "-", "-", "-", "-", "-"]);
+			setEngineRows(["-", "-", "-", "-", "-", "-", "-", "-"]);
+			setEngineMirrorRows(["-", "-", "-", "-", "-", "-", "-", "-"]);
+			setMixerRows(["-", "-", "-", "-", "-", "-", "-", "-"]);
+			orderView.textContent = "No data.";
+			orderView.classList.add("note-empty");
+			warningsView.textContent = "No warnings yet.";
+			warningsView.classList.add("note-empty");
+			samplesTableBody.innerHTML = "";
+			channelsTableBody.innerHTML = "";
+			renderVu();
+			renderScope([], new Float32Array(0), new Float32Array(0));
+			patternSelect.innerHTML = "";
+			patternSelect.disabled = true;
+			patternWindow.classList.remove("live");
+			patternTableHead.innerHTML = "";
+			patternTableBody.innerHTML = "";
+			updateHeaderFooter();
+			updateTransportButtons();
+		}
+
+		function formatBytes(value) {
+			return new Intl.NumberFormat("cs-CZ").format(value) + " B";
+		}
+
+		function escapeHtml(value) {
+			return value
+				.replaceAll("&", "&amp;")
+				.replaceAll("<", "&lt;")
+				.replaceAll(">", "&gt;")
+				.replaceAll('"', "&quot;")
+				.replaceAll("'", "&#39;");
+		}
+
+		const DEFAULT_SPEED = 6;
+		const DEFAULT_BPM = 125;
+		const DEFAULT_SAMPLE_RATE = 44100;
+		const DEFAULT_MASTER_GAIN = 0.35;
+		const PAL_CLOCK = 7093789.2;
+
+		class ModEngine {
+			constructor(module) {
+				this.module = module;
+				this.isPlaying = false;
+				this.ended = false;
+				this.speed = DEFAULT_SPEED;
+				this.bpm = DEFAULT_BPM;
+				this.orderIndex = 0;
+				this.row = 0;
+				this.tick = 0;
+				this.breakRow = null;
+				this.jumpOrder = null;
+				this.channels = Array.from({ length: module.channels }, (_, index) => ({
+					index,
+					sampleNumber: 0,
+					sampleName: "",
+					sample: null,
+					period: 0,
+					noteName: null,
+					volume: 0,
+					lastEffectHex: null,
+					triggeredOnCurrentRow: false,
+					triggerSerial: 0,
+					currentEffect: 0,
+					currentEffectParam: 0,
+					lastSlideUp: 0,
+					lastSlideDown: 0,
+					lastVolumeSlide: 0,
+					lastTonePorta: 0,
+					lastVibratoSpeed: 0,
+					lastVibratoDepth: 0,
+					vibratoPhase: 0,
+					vibratoBasePeriod: 0,
+					sampleOffsetBytes: 0,
+					tonePortaTarget: 0,
+					basePeriod: 0,
+					baseNoteName: null
+				}));
+			}
+
+			getTickDurationMs() {
+				return 2500 / this.bpm;
+			}
+
+			getCurrentPatternIndex() {
+				return this.module.usedOrder[this.orderIndex] ?? 0;
+			}
+
+			getCurrentPattern() {
+				return this.module.patterns[this.getCurrentPatternIndex()] ?? null;
+			}
+
+			stepTick() {
+				if (this.ended) {
+					return this.getSnapshot();
+				}
+
+				if (this.tick === 0) {
+					this.processRowStart();
+				} else {
+					this.clearRowTriggers();
+					this.processTickEffects();
+				}
+
+				this.tick += 1;
+				if (this.tick >= this.speed) {
+					this.tick = 0;
+					this.advanceRow();
+				}
+
+				return this.getSnapshot();
+			}
+
+			stepRow() {
+				if (this.ended) {
+					return this.getSnapshot();
+				}
+
+				this.stepTick();
+				while (!this.ended && this.tick !== 0) {
+					this.stepTick();
+				}
+
+				return this.getSnapshot();
+			}
+
+			processRowStart() {
+				const pattern = this.getCurrentPattern();
+				const rowEvents = pattern?.[this.row];
+				this.clearRowTriggers();
+
+				if (!rowEvents) {
+					this.ended = true;
+					this.isPlaying = false;
+					return;
+				}
+
+				this.breakRow = null;
+				this.jumpOrder = null;
+
+				rowEvents.forEach((note, channelIndex) => {
+					const channel = this.channels[channelIndex];
+					channel.lastEffectHex = note.effectHex;
+					channel.currentEffect = note.effect;
+					channel.currentEffectParam = note.effectParam;
+
+					if (note.sampleNumber > 0) {
+						const sample = this.module.samples[note.sampleNumber - 1] ?? null;
+						channel.sampleNumber = note.sampleNumber;
+						channel.sample = sample;
+						channel.sampleName = sample?.name || `Sample ${note.sampleNumber}`;
+						channel.volume = sample?.volume ?? channel.volume;
+					}
+
+					if (note.effect === 0x03) {
+						if (note.period > 0) {
+							channel.tonePortaTarget = note.period;
+						}
+					} else if (note.period > 0) {
+						channel.period = note.period;
+						channel.basePeriod = note.period;
+						channel.noteName = note.noteName;
+						channel.baseNoteName = note.noteName;
+						channel.triggeredOnCurrentRow = true;
+						channel.triggerSerial += 1;
+					}
+
+					channel.vibratoBasePeriod = channel.period;
+
+					this.applyRowZeroEffect(note, channel);
+				});
+			}
+
+			applyRowZeroEffect(note, channel) {
+				switch (note.effect) {
+					case 0x0c:
+						channel.volume = Math.min(note.effectParam, 64);
+						break;
+					case 0x00:
+						channel.basePeriod = channel.period;
+						channel.baseNoteName = channel.noteName;
+						break;
+					case 0x01:
+						if (note.effectParam > 0) {
+							channel.lastSlideUp = note.effectParam;
+						}
+						channel.basePeriod = channel.period;
+						channel.baseNoteName = channel.noteName;
+						break;
+					case 0x02:
+						if (note.effectParam > 0) {
+							channel.lastSlideDown = note.effectParam;
+						}
+						channel.basePeriod = channel.period;
+						channel.baseNoteName = channel.noteName;
+						break;
+					case 0x03:
+						if (note.effectParam > 0) {
+							channel.lastTonePorta = note.effectParam;
+						}
+						channel.basePeriod = channel.period;
+						channel.baseNoteName = channel.noteName;
+						break;
+					case 0x04:
+						if ((note.effectParam >> 4) > 0) {
+							channel.lastVibratoSpeed = (note.effectParam >> 4) & 0x0f;
+						}
+						if ((note.effectParam & 0x0f) > 0) {
+							channel.lastVibratoDepth = note.effectParam & 0x0f;
+						}
+						channel.vibratoBasePeriod = channel.period;
+						break;
+					case 0x05:
+						if (note.effectParam > 0) {
+							channel.lastVolumeSlide = note.effectParam;
+						}
+						channel.basePeriod = channel.period;
+						channel.baseNoteName = channel.noteName;
+						break;
+					case 0x06:
+						if ((note.effectParam >> 4) > 0) {
+							channel.lastVibratoSpeed = (note.effectParam >> 4) & 0x0f;
+						}
+						if ((note.effectParam & 0x0f) > 0) {
+							channel.lastVibratoDepth = note.effectParam & 0x0f;
+						}
+						if (note.effectParam > 0) {
+							channel.lastVolumeSlide = note.effectParam;
+						}
+						channel.vibratoBasePeriod = channel.period;
+						break;
+					case 0x09:
+						if (note.effectParam > 0) {
+							channel.sampleOffsetBytes = note.effectParam * 256;
+						}
+						break;
+					case 0x0a:
+						if (note.effectParam > 0) {
+							channel.lastVolumeSlide = note.effectParam;
+						}
+						channel.basePeriod = channel.period;
+						channel.baseNoteName = channel.noteName;
+						break;
+					case 0x0b:
+						this.jumpOrder = Math.min(note.effectParam, 127);
+						this.breakRow = 0;
+						break;
+					case 0x0d:
+						this.breakRow = bcdToDecimal(note.effectParam);
+						break;
+					case 0x0f:
+						if (note.effectParam > 0 && note.effectParam <= 31) {
+							this.speed = note.effectParam;
+						} else if (note.effectParam >= 32) {
+							this.bpm = note.effectParam;
+						}
+						break;
+				}
+			}
+
+			processTickEffects() {
+				this.channels.forEach((channel) => {
+					switch (channel.currentEffect) {
+						case 0x00:
+							this.applyArpeggio(channel);
+							break;
+						case 0x01:
+							this.applySlideUp(channel);
+							break;
+						case 0x02:
+							this.applySlideDown(channel);
+							break;
+						case 0x03:
+							this.applyTonePortamento(channel);
+							break;
+						case 0x04:
+							this.applyVibrato(channel);
+							break;
+						case 0x05:
+							this.applyTonePortamento(channel);
+							this.applyVolumeSlide(channel);
+							break;
+						case 0x06:
+							this.applyVibrato(channel);
+							this.applyVolumeSlide(channel);
+							break;
+						case 0x0a:
+							this.applyVolumeSlide(channel);
+							break;
+					}
+				});
+			}
+
+			applyArpeggio(channel) {
+				const param = channel.currentEffectParam;
+				if (param === 0 || channel.basePeriod <= 0) {
+					return;
+				}
+
+				const tickPhase = this.tick % 3;
+				if (tickPhase === 0) {
+					channel.period = channel.basePeriod;
+					channel.noteName = channel.baseNoteName;
+					return;
+				}
+
+				const semitoneOffset = tickPhase === 1 ? (param >> 4) : (param & 0x0f);
+				const period = transposePeriod(channel.basePeriod, semitoneOffset);
+				if (period > 0) {
+					channel.period = period;
+					channel.noteName = periodToNoteName(period);
+				}
+			}
+
+			applySlideUp(channel) {
+				const amount = channel.currentEffectParam || channel.lastSlideUp;
+				if (amount <= 0 || channel.period <= 0) {
+					return;
+				}
+
+				channel.period = Math.max(54, channel.period - amount);
+				channel.basePeriod = channel.period;
+				channel.noteName = periodToNoteName(channel.period);
+				channel.baseNoteName = channel.noteName;
+			}
+
+			applySlideDown(channel) {
+				const amount = channel.currentEffectParam || channel.lastSlideDown;
+				if (amount <= 0 || channel.period <= 0) {
+					return;
+				}
+
+				channel.period = Math.min(1712, channel.period + amount);
+				channel.basePeriod = channel.period;
+				channel.noteName = periodToNoteName(channel.period);
+				channel.baseNoteName = channel.noteName;
+			}
+
+			applyTonePortamento(channel) {
+				const amount = channel.currentEffectParam || channel.lastTonePorta;
+				if (amount <= 0 || channel.period <= 0 || channel.tonePortaTarget <= 0) {
+					return;
+				}
+
+				if (channel.period < channel.tonePortaTarget) {
+					channel.period = Math.min(channel.period + amount, channel.tonePortaTarget);
+				} else if (channel.period > channel.tonePortaTarget) {
+					channel.period = Math.max(channel.period - amount, channel.tonePortaTarget);
+				}
+
+				channel.basePeriod = channel.period;
+				channel.noteName = periodToNoteName(channel.period);
+				channel.baseNoteName = channel.noteName;
+				channel.vibratoBasePeriod = channel.period;
+			}
+
+			applyVibrato(channel) {
+				const speed = ((channel.currentEffectParam >> 4) & 0x0f) || channel.lastVibratoSpeed;
+				const depth = (channel.currentEffectParam & 0x0f) || channel.lastVibratoDepth;
+				if (speed <= 0 || depth <= 0 || channel.vibratoBasePeriod <= 0) {
+					return;
+				}
+
+				channel.vibratoPhase = (channel.vibratoPhase + speed) & 63;
+				const waveform = Math.sin((channel.vibratoPhase / 64) * Math.PI * 2);
+				const delta = Math.round(waveform * depth * 2);
+				channel.period = Math.max(54, Math.min(1712, channel.vibratoBasePeriod + delta));
+				channel.noteName = periodToNoteName(channel.period);
+			}
+
+			applyVolumeSlide(channel) {
+				const param = channel.currentEffectParam || channel.lastVolumeSlide;
+				if (param <= 0) {
+					return;
+				}
+
+				const up = (param >> 4) & 0x0f;
+				const down = param & 0x0f;
+				if (up > 0 && down === 0) {
+					channel.volume = Math.min(64, channel.volume + up);
+				} else if (down > 0 && up === 0) {
+					channel.volume = Math.max(0, channel.volume - down);
+				}
+			}
+
+			clearRowTriggers() {
+				this.channels.forEach((channel) => {
+					channel.triggeredOnCurrentRow = false;
+				});
+			}
+
+			advanceRow() {
+				if (this.jumpOrder !== null) {
+					this.orderIndex = this.jumpOrder;
+					this.row = this.breakRow ?? 0;
+					this.clampFlow();
+					return;
+				}
+
+				if (this.breakRow !== null) {
+					this.orderIndex += 1;
+					this.row = this.breakRow;
+					this.clampFlow();
+					return;
+				}
+
+				this.row += 1;
+				if (this.row >= 64) {
+					this.row = 0;
+					this.orderIndex += 1;
+					this.clampFlow();
+				}
+			}
+
+			clampFlow() {
+				if (this.orderIndex < this.module.songLength) {
+					this.row = Math.min(this.row, 63);
+					return;
+				}
+
+				if (this.module.restartPosition < 127 && this.module.restartPosition < this.module.songLength) {
+					this.orderIndex = this.module.restartPosition;
+					this.row = 0;
+					return;
+				}
+
+				this.orderIndex = Math.max(this.module.songLength - 1, 0);
+				this.row = 0;
+				this.ended = true;
+				this.isPlaying = false;
+			}
+
+			getSnapshot() {
+				return {
+					orderIndex: this.orderIndex,
+					row: this.row,
+					tick: this.tick,
+					patternIndex: this.getCurrentPatternIndex(),
+					speed: this.speed,
+					bpm: this.bpm,
+					tickDurationMs: this.getTickDurationMs(),
+					isPlaying: this.isPlaying,
+					ended: this.ended,
+					channels: this.channels.map((channel) => ({ ...channel }))
+				};
+			}
+		}
+
+		function bcdToDecimal(value) {
+			return ((value >> 4) * 10) + (value & 0x0f);
+		}
+
+		class SoftwareMixer {
+			constructor(module, engine, sampleRate = DEFAULT_SAMPLE_RATE) {
+				this.module = module;
+				this.engine = engine;
+				this.sampleRate = sampleRate;
+				this.masterGain = DEFAULT_MASTER_GAIN;
+				this.renderedFrames = 0;
+				this.renderedTicks = 0;
+				this.lastTickFrames = 0;
+			this.lastPeakLeft = 0;
+			this.lastPeakRight = 0;
+			this.lastBufferSummary = "-";
+			this.lastLeft = new Float32Array(0);
+			this.lastRight = new Float32Array(0);
+			this.lastChannelScopes = Array.from({ length: module.channels }, () => new Float32Array(0));
+			this.tickFrameRemainder = 0;
+			this.pendingTickChunk = null;
+			this.renderChannels = Array.from({ length: module.channels }, (_, index) => ({
+					index,
+					sampleNumber: 0,
+					sample: null,
+					position: 0,
+					step: 0,
+					volume: 0,
+					panLeft: index === 0 || index === 3 ? 0.85 : 0.15,
+					panRight: index === 0 || index === 3 ? 0.15 : 0.85,
+					active: false,
+					triggerSerial: 0
+				}));
+			}
+
+			renderTick() {
+				const frames = this.prepareNextTick();
+				return this.mixFramesForCurrentTick(frames);
+			}
+
+			renderFrames(frameCount) {
+				const left = new Float32Array(frameCount);
+				const right = new Float32Array(frameCount);
+				let writeOffset = 0;
+
+				while (writeOffset < frameCount) {
+					const chunk = this.consumeMixedFrames(frameCount - writeOffset);
+					if (chunk.frames <= 0) {
+						break;
+					}
+
+					left.set(chunk.left, writeOffset);
+					right.set(chunk.right, writeOffset);
+					writeOffset += chunk.frames;
+				}
+
+				this.lastBufferSummary = `${frameCount} frames stereo`;
+				return { left, right };
+			}
+
+			consumeMixedFrames(maxFrames) {
+				if (!this.pendingTickChunk || this.pendingTickChunk.offset >= this.pendingTickChunk.left.length) {
+					const framesThisTick = this.prepareNextTick();
+					if (framesThisTick <= 0) {
+						return {
+							left: new Float32Array(0),
+							right: new Float32Array(0),
+							frames: 0
+						};
+					}
+
+					this.pendingTickChunk = this.mixFramesForCurrentTick(framesThisTick);
+					this.pendingTickChunk.offset = 0;
+				}
+
+				const available = this.pendingTickChunk.left.length - this.pendingTickChunk.offset;
+				const frames = Math.min(available, maxFrames);
+				const start = this.pendingTickChunk.offset;
+				const end = start + frames;
+				const left = this.pendingTickChunk.left.slice(start, end);
+				const right = this.pendingTickChunk.right.slice(start, end);
+				this.pendingTickChunk.offset = end;
+
+				if (this.pendingTickChunk.offset >= this.pendingTickChunk.left.length) {
+					this.pendingTickChunk = null;
+				}
+
+				return { left, right, frames };
+			}
+
+			prepareNextTick() {
+				if (this.engine.ended) {
+					this.lastTickFrames = 0;
+					return 0;
+				}
+
+				this.engine.stepTick();
+				this.syncFromEngine();
+				this.renderedTicks += 1;
+
+				this.tickFrameRemainder += this.sampleRate * this.engine.getTickDurationMs() / 1000;
+				const frames = Math.max(1, Math.floor(this.tickFrameRemainder));
+				this.tickFrameRemainder -= frames;
+				this.lastTickFrames = frames;
+				return frames;
+			}
+
+			syncFromEngine() {
+				const snapshot = this.engine.getSnapshot();
+				snapshot.channels.forEach((engineChannel, index) => {
+					const renderChannel = this.renderChannels[index];
+
+					if (engineChannel.triggerSerial !== renderChannel.triggerSerial) {
+						renderChannel.triggerSerial = engineChannel.triggerSerial;
+						renderChannel.sampleNumber = engineChannel.sampleNumber;
+						renderChannel.sample = engineChannel.sample;
+						const sampleLength = engineChannel.sample?.lengthBytes ?? 0;
+						renderChannel.position = Math.min(engineChannel.sampleOffsetBytes || 0, sampleLength);
+						renderChannel.active = Boolean(engineChannel.sample && engineChannel.period > 0 && renderChannel.position < sampleLength);
+					}
+
+					renderChannel.volume = clamp(engineChannel.volume / 64, 0, 1);
+					renderChannel.step = engineChannel.period > 0
+						? periodToSampleStep(engineChannel.period, this.sampleRate)
+						: renderChannel.step;
+
+					if (!engineChannel.sample || !renderChannel.sample || renderChannel.sample.lengthBytes === 0) {
+						renderChannel.active = false;
+					}
+				});
+			}
+
+			mixFramesForCurrentTick(frameCount) {
+				const left = new Float32Array(frameCount);
+				const right = new Float32Array(frameCount);
+				const channelScopes = this.renderChannels.map(() => new Float32Array(frameCount));
+				let peakLeft = 0;
+				let peakRight = 0;
+
+				for (let frameIndex = 0; frameIndex < frameCount; frameIndex += 1) {
+					let mixLeft = 0;
+					let mixRight = 0;
+
+					for (const channel of this.renderChannels) {
+						if (!channel.active || !channel.sample) {
+							continue;
+						}
+
+						const sampleValue = this.readSample(channel);
+						channelScopes[channel.index][frameIndex] = sampleValue * channel.volume;
+						const weighted = sampleValue * channel.volume * this.masterGain;
+						mixLeft += weighted * channel.panLeft;
+						mixRight += weighted * channel.panRight;
+						this.advanceChannel(channel);
+					}
+
+					left[frameIndex] = clamp(mixLeft, -1, 1);
+					right[frameIndex] = clamp(mixRight, -1, 1);
+					peakLeft = Math.max(peakLeft, Math.abs(left[frameIndex]));
+					peakRight = Math.max(peakRight, Math.abs(right[frameIndex]));
+				}
+
+				this.renderedFrames += frameCount;
+				this.lastPeakLeft = peakLeft;
+				this.lastPeakRight = peakRight;
+				this.lastBufferSummary = `${frameCount} frames stereo`;
+				this.lastLeft = left.slice();
+				this.lastRight = right.slice();
+				this.lastChannelScopes = channelScopes.map((buffer) => buffer.slice());
+
+				return { left, right };
+			}
+
+			readSample(channel) {
+				const sampleData = channel.sample.data;
+				if (!sampleData || sampleData.length === 0) {
+					return 0;
+				}
+
+				const baseIndex = Math.floor(channel.position);
+				const nextIndex = Math.min(baseIndex + 1, sampleData.length - 1);
+				const frac = channel.position - baseIndex;
+				const a = sampleData[baseIndex] / 128;
+				const b = sampleData[nextIndex] / 128;
+				return a + ((b - a) * frac);
+			}
+
+			advanceChannel(channel) {
+				if (!channel.sample) {
+					channel.active = false;
+					return;
+				}
+
+				channel.position += channel.step;
+				const sampleLength = channel.sample.lengthBytes;
+				const loopStart = channel.sample.repeatOffsetBytes;
+				const loopLength = channel.sample.repeatLengthBytes;
+				const loopEnd = loopStart + loopLength;
+
+				if (loopLength > 2 && loopEnd <= sampleLength) {
+					while (channel.position >= loopEnd) {
+						channel.position = loopStart + (channel.position - loopEnd);
+					}
+					return;
+				}
+
+				if (channel.position >= sampleLength) {
+					channel.position = sampleLength;
+					channel.active = false;
+				}
+			}
+
+			getSnapshot() {
+				return {
+					sampleRate: this.sampleRate,
+					masterGain: this.masterGain,
+					renderedFrames: this.renderedFrames,
+					renderedTicks: this.renderedTicks,
+					lastTickFrames: this.lastTickFrames,
+					peakLeft: this.lastPeakLeft,
+					peakRight: this.lastPeakRight,
+					activeVoices: this.renderChannels.filter((channel) => channel.active).length,
+					lastBufferSummary: this.lastBufferSummary,
+					lastLeft: this.lastLeft,
+					lastRight: this.lastRight,
+					channelScopes: this.lastChannelScopes
+				};
+			}
+		}
+
+		function periodToSampleStep(period, sampleRate) {
+			const playbackHz = PAL_CLOCK / (period * 2);
+			return playbackHz / sampleRate;
+		}
+
+		function transposePeriod(period, semitoneOffset) {
+			let bestDistance = Infinity;
+			let bestIndex = -1;
+			let bestFinetune = 0;
+
+			for (let finetune = 0; finetune < PERIOD_TABLES.length; finetune += 1) {
+				for (let i = 0; i < PERIOD_TABLES[finetune].length; i += 1) {
+					const distance = Math.abs(PERIOD_TABLES[finetune][i] - period);
+					if (distance < bestDistance) {
+						bestDistance = distance;
+						bestIndex = i;
+						bestFinetune = finetune;
+					}
+				}
+			}
+
+			if (bestIndex === -1) {
+				return period;
+			}
+
+			const targetIndex = Math.min(Math.max(bestIndex + semitoneOffset, 0), PERIOD_TABLES[bestFinetune].length - 1);
+			return PERIOD_TABLES[bestFinetune][targetIndex];
+		}
+
+		function clamp(value, min, max) {
+			return Math.min(Math.max(value, min), max);
+		}
+
+		class AudioOutput {
+			constructor(context, node) {
+				this.context = context;
+				this.node = node;
+				this.chunkFrames = 2048;
+				this.targetBufferedFrames = this.chunkFrames * 4;
+				this.queuedFrames = 0;
+				this.node.port.onmessage = (event) => {
+					if (event.data?.type === "consumed") {
+						this.queuedFrames = Math.max(0, this.queuedFrames - event.data.frames);
+					}
+				};
+			}
+
+			get sampleRate() {
+				return this.context.sampleRate;
+			}
+
+			async start() {
+				if (this.context.state !== "running") {
+					await this.context.resume();
+				}
+			}
+
+			stop() {
+				this.node.port.postMessage({ type: "reset" });
+				this.queuedFrames = 0;
+			}
+
+			enqueue(left, right) {
+				this.queuedFrames += left.length;
+				this.node.port.postMessage({
+					type: "enqueue",
+					left,
+					right
+				}, [left.buffer, right.buffer]);
+			}
+
+			getQueuedFrames() {
+				return this.queuedFrames;
+			}
+		}
+
+		class ScriptProcessorAudioOutput {
+			constructor(context, processorNode) {
+				this.context = context;
+				this.node = processorNode;
+				this.chunkFrames = processorNode.bufferSize;
+				this.targetBufferedFrames = this.chunkFrames * 4;
+				this.queuedFrames = 0;
+				this.queue = [];
+				this.node.onaudioprocess = (event) => {
+					const leftOut = event.outputBuffer.getChannelData(0);
+					const rightOut = event.outputBuffer.getChannelData(1);
+					leftOut.fill(0);
+					rightOut.fill(0);
+
+					let written = 0;
+					while (written < leftOut.length) {
+						if (this.queue.length === 0) {
+							break;
+						}
+
+						const chunk = this.queue[0];
+						const available = chunk.left.length - chunk.offset;
+						const count = Math.min(available, leftOut.length - written);
+						leftOut.set(chunk.left.subarray(chunk.offset, chunk.offset + count), written);
+						rightOut.set(chunk.right.subarray(chunk.offset, chunk.offset + count), written);
+						chunk.offset += count;
+						written += count;
+
+						if (chunk.offset >= chunk.left.length) {
+							this.queue.shift();
+						}
+					}
+
+					this.queuedFrames = Math.max(0, this.queuedFrames - leftOut.length);
+				};
+			}
+
+			get sampleRate() {
+				return this.context.sampleRate;
+			}
+
+			async start() {
+				if (this.context.state !== "running") {
+					await this.context.resume();
+				}
+			}
+
+			stop() {
+				this.queue = [];
+				this.queuedFrames = 0;
+			}
+
+			enqueue(left, right) {
+				this.queue.push({
+					left,
+					right,
+					offset: 0
+				});
+				this.queuedFrames += left.length;
+			}
+
+			getQueuedFrames() {
+				return this.queuedFrames;
+			}
+		}
+
+		async function createAudioOutput() {
+			const context = new AudioContext();
+			const workletSource = `
+				class ModPlayerProcessor extends AudioWorkletProcessor {
+					constructor() {
+						super();
+						this.queue = [];
+						this.pendingConsumed = 0;
+						this.port.onmessage = (event) => {
+							const data = event.data;
+							if (data.type === "enqueue") {
+								this.queue.push({
+									left: new Float32Array(data.left),
+									right: new Float32Array(data.right),
+									offset: 0
+								});
+							} else if (data.type === "reset") {
+								this.queue = [];
+								this.pendingConsumed = 0;
+							}
+						};
+					}
+
+					process(inputs, outputs) {
+						const output = outputs[0];
+						const leftOut = output[0];
+						const rightOut = output[1] || output[0];
+						let written = 0;
+
+						while (written < leftOut.length) {
+							if (this.queue.length === 0) {
+								leftOut[written] = 0;
+								if (rightOut !== leftOut) {
+									rightOut[written] = 0;
+								}
+								written += 1;
+								continue;
+							}
+
+							const chunk = this.queue[0];
+							const available = chunk.left.length - chunk.offset;
+							const count = Math.min(available, leftOut.length - written);
+
+							leftOut.set(chunk.left.subarray(chunk.offset, chunk.offset + count), written);
+							if (rightOut !== leftOut) {
+								rightOut.set(chunk.right.subarray(chunk.offset, chunk.offset + count), written);
+							}
+
+							chunk.offset += count;
+							written += count;
+							if (chunk.offset >= chunk.left.length) {
+								this.queue.shift();
+							}
+						}
+
+						this.pendingConsumed += leftOut.length;
+						if (this.pendingConsumed >= 1024) {
+							this.port.postMessage({ type: "consumed", frames: this.pendingConsumed });
+							this.pendingConsumed = 0;
+						}
+
+						return true;
+					}
+				}
+
+				registerProcessor("mod-player-processor", ModPlayerProcessor);
+			`;
+
+			if (window.AudioWorkletNode && context.audioWorklet) {
+				try {
+					const blob = new Blob([workletSource], { type: "application/javascript" });
+					const url = URL.createObjectURL(blob);
+					await context.audioWorklet.addModule(url);
+					URL.revokeObjectURL(url);
+
+					const node = new AudioWorkletNode(context, "mod-player-processor", {
+						numberOfInputs: 0,
+						numberOfOutputs: 1,
+						outputChannelCount: [2]
+					});
+					node.connect(context.destination);
+					setStatus("Audio výstup: AudioWorklet", "ok");
+					return new AudioOutput(context, node);
+				} catch (error) {
+					console.warn("AudioWorklet fallback:", error);
+				}
+			}
+
+			const processorNode = context.createScriptProcessor(2048, 0, 2);
+			processorNode.connect(context.destination);
+			setStatus("Audio výstup: ScriptProcessor fallback", "ok");
+			return new ScriptProcessorAudioOutput(context, processorNode);
+		}
+
+		const PERIOD_TABLES = [
+			[1712, 1616, 1524, 1440, 1356, 1280, 1208, 1140, 1076, 1016, 960, 906, 856, 808, 762, 720, 678, 640, 604, 570, 538, 508, 480, 453, 428, 404, 381, 360, 339, 320, 302, 285, 269, 254, 240, 226, 214, 202, 190, 180, 170, 160, 151, 143, 135, 127, 120, 113, 107, 101, 95, 90, 85, 80, 75, 71, 67, 63, 60, 56],
+			[1700, 1604, 1514, 1430, 1348, 1274, 1202, 1134, 1070, 1010, 954, 900, 850, 802, 757, 715, 674, 637, 601, 567, 535, 505, 477, 450, 425, 401, 379, 357, 337, 318, 300, 284, 268, 253, 239, 225, 213, 201, 189, 179, 169, 159, 150, 142, 134, 126, 119, 113, 106, 100, 94, 89, 84, 79, 75, 71, 67, 63, 59, 56],
+			[1688, 1592, 1504, 1418, 1340, 1264, 1194, 1126, 1064, 1004, 948, 894, 844, 796, 752, 709, 670, 632, 597, 563, 532, 502, 474, 447, 422, 398, 376, 355, 335, 316, 298, 282, 266, 251, 237, 224, 211, 199, 188, 177, 167, 158, 149, 141, 133, 125, 118, 112, 105, 99, 94, 88, 83, 79, 74, 70, 66, 62, 59, 56],
+			[1676, 1582, 1492, 1408, 1330, 1256, 1184, 1118, 1056, 996, 940, 888, 838, 791, 746, 704, 665, 628, 592, 559, 528, 498, 470, 444, 419, 395, 373, 352, 332, 314, 296, 280, 264, 249, 235, 222, 209, 198, 187, 176, 166, 157, 148, 140, 132, 125, 118, 111, 104, 99, 93, 88, 83, 78, 74, 70, 66, 62, 59, 55],
+			[1664, 1570, 1482, 1398, 1320, 1246, 1176, 1110, 1048, 990, 934, 882, 832, 785, 741, 699, 660, 623, 588, 555, 524, 495, 467, 441, 416, 392, 370, 350, 330, 312, 294, 278, 262, 247, 233, 220, 208, 196, 185, 175, 165, 156, 147, 139, 131, 124, 117, 110, 104, 98, 92, 87, 82, 78, 73, 69, 65, 62, 58, 55],
+			[1652, 1558, 1472, 1388, 1310, 1238, 1168, 1102, 1040, 982, 926, 874, 826, 779, 736, 694, 655, 619, 584, 551, 520, 491, 463, 437, 413, 390, 368, 347, 328, 309, 292, 276, 260, 245, 232, 219, 206, 195, 184, 174, 164, 155, 146, 138, 130, 123, 116, 109, 103, 97, 92, 87, 82, 77, 73, 69, 65, 61, 58, 54],
+			[1640, 1548, 1460, 1378, 1302, 1228, 1160, 1094, 1032, 974, 920, 868, 820, 774, 730, 689, 651, 614, 580, 547, 516, 487, 460, 434, 410, 387, 365, 345, 325, 307, 290, 274, 258, 244, 230, 217, 205, 193, 183, 172, 163, 154, 145, 137, 129, 122, 115, 109, 102, 96, 91, 86, 81, 77, 72, 68, 64, 61, 57, 54],
+			[1628, 1536, 1450, 1368, 1292, 1220, 1150, 1086, 1026, 968, 914, 862, 814, 768, 725, 684, 646, 610, 575, 543, 513, 484, 457, 431, 407, 384, 363, 342, 323, 305, 288, 272, 256, 242, 228, 216, 204, 192, 181, 171, 161, 152, 144, 136, 128, 121, 114, 108, 102, 96, 90, 85, 80, 76, 72, 68, 64, 60, 57, 54],
+			[1814, 1712, 1616, 1524, 1440, 1356, 1280, 1208, 1140, 1076, 1016, 960, 907, 856, 808, 762, 720, 678, 640, 604, 570, 538, 508, 480, 453, 428, 404, 381, 360, 339, 320, 302, 285, 269, 254, 240, 226, 214, 202, 190, 180, 170, 160, 151, 143, 135, 127, 120, 113, 107, 101, 95, 90, 85, 80, 75, 71, 67, 63, 60],
+			[1800, 1700, 1604, 1514, 1430, 1350, 1272, 1202, 1134, 1070, 1010, 954, 900, 850, 802, 757, 715, 675, 636, 601, 567, 535, 505, 477, 450, 425, 401, 379, 357, 337, 318, 300, 284, 268, 253, 238, 225, 212, 200, 189, 179, 169, 159, 150, 142, 134, 126, 119, 112, 106, 100, 94, 89, 84, 79, 75, 71, 67, 63, 59],
+			[1788, 1688, 1592, 1504, 1418, 1340, 1264, 1194, 1126, 1064, 1004, 948, 894, 844, 796, 752, 709, 670, 632, 597, 563, 532, 502, 474, 447, 422, 398, 376, 355, 335, 316, 298, 282, 266, 251, 237, 223, 211, 199, 188, 177, 167, 158, 149, 141, 133, 125, 118, 111, 105, 99, 94, 88, 83, 79, 74, 70, 66, 62, 59],
+			[1774, 1676, 1582, 1492, 1408, 1330, 1256, 1184, 1118, 1056, 996, 940, 887, 838, 791, 746, 704, 665, 628, 592, 559, 528, 498, 470, 444, 419, 395, 373, 352, 332, 314, 296, 280, 264, 249, 235, 222, 209, 198, 187, 176, 166, 157, 148, 140, 132, 125, 118, 111, 104, 99, 93, 88, 83, 78, 74, 70, 66, 62, 59],
+			[1762, 1664, 1570, 1482, 1398, 1320, 1246, 1176, 1110, 1048, 988, 934, 881, 832, 785, 741, 699, 660, 623, 588, 555, 524, 494, 467, 441, 416, 392, 370, 350, 330, 312, 294, 278, 262, 247, 233, 220, 208, 196, 185, 175, 165, 156, 147, 139, 131, 123, 117, 110, 104, 98, 92, 87, 82, 78, 73, 69, 65, 61, 58],
+			[1750, 1652, 1558, 1472, 1388, 1310, 1238, 1168, 1102, 1040, 982, 926, 875, 826, 779, 736, 694, 655, 619, 584, 551, 520, 491, 463, 437, 413, 390, 368, 347, 328, 309, 292, 276, 260, 245, 232, 219, 206, 195, 184, 174, 164, 155, 146, 138, 130, 123, 116, 109, 103, 97, 92, 87, 82, 77, 73, 69, 65, 61, 58],
+			[1736, 1640, 1548, 1460, 1378, 1302, 1228, 1160, 1094, 1032, 974, 920, 868, 820, 774, 730, 689, 651, 614, 580, 547, 516, 487, 460, 434, 410, 387, 365, 345, 325, 307, 290, 274, 258, 244, 230, 217, 205, 193, 183, 172, 163, 154, 145, 137, 129, 122, 115, 108, 102, 96, 91, 86, 81, 77, 72, 68, 64, 61, 57],
+			[1724, 1628, 1536, 1450, 1368, 1292, 1220, 1150, 1086, 1026, 968, 914, 862, 814, 768, 725, 684, 646, 610, 575, 543, 513, 484, 457, 431, 407, 384, 363, 342, 323, 305, 288, 272, 256, 242, 228, 216, 203, 192, 181, 171, 161, 152, 144, 136, 128, 121, 114, 108, 101, 96, 90, 85, 80, 76, 72, 68, 64, 60, 57]
+		];
+
+		function drawWordmark() {
+			const ctx = document.getElementById("wordmark").getContext("2d");
+			if (!ctx) {
+				return;
+			}
+
+			const glyphs = {
+				M: ["10001", "11011", "11111", "10101", "10001", "10001", "10001"],
+				P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
+				S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+				L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+				A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+				Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"]
+			};
+
+			for (const shadow of [2, 0]) {
+				let x = 0;
+				for (const letter of "MPS PLAY") {
+					if (letter === " ") {
+						x += 8;
+						continue;
+					}
+					glyphs[letter].forEach((row, y) => {
+						ctx.fillStyle = shadow ? "#2447b8" : y < 3 ? "#f4ffff" : x < 36 ? "#55ffff" : "#55aaff";
+						for (let column = 0; column < row.length; column += 1) {
+							if (row[column] === "1") {
+								ctx.fillRect(x + column * 2 + shadow, y * 2 + shadow, 2, 2);
+							}
+						}
+					});
+					x += 12;
+				}
+			}
+		}
+
+		drawWordmark();
+		resetViews();
+		setActiveScreen(1);
+		updateHeaderFooter();
+	</script>
+</body>
+</html>
